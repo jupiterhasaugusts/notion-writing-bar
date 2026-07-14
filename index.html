@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+
+<style>
+
+body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:transparent;
+    font-family:Georgia, serif;
+}
+
+.card {
+    width:360px;
+    padding:20px;
+    text-align:center;
+}
+
+.title {
+    color:#5d4636;
+    font-size:22px;
+    margin-bottom:5px;
+}
+
+.subtitle {
+    color:#9a806b;
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+.bar {
+    height:25px;
+    background:#eee4d8;
+    border-radius:50px;
+    overflow:hidden;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.1);
+}
+
+.fill {
+
+    height:100%;
+    width:0%;
+
+    background:
+    linear-gradient(
+    90deg,
+    #8fa98b,
+    #c8b6a6,
+    #d9c2a7
+    );
+
+    border-radius:50px;
+
+    transition:
+    width 1.5s ease;
+
+    animation:
+    glow 3s infinite;
+
+}
+
+@keyframes glow {
+
+50% {
+filter:brightness(1.12);
+}
+
+}
+
+
+.percent {
+
+margin-top:12px;
+color:#765c49;
+font-size:16px;
+
+}
+
+
+.star {
+
+position:absolute;
+color:#fff;
+animation:drift 5s infinite linear;
+
+}
+
+
+@keyframes drift {
+
+from {
+transform:translateX(-20px);
+opacity:0;
+}
+
+20% {
+opacity:1;
+}
+
+to {
+transform:translateX(370px);
+opacity:0;
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="card">
+
+<div class="title">
+✒️ My Novel Progress
+</div>
+
+
+<div class="subtitle">
+Chapter draft • First revision
+</div>
+
+
+<div class="bar">
+
+<div class="fill" id="fill"></div>
+
+</div>
+
+
+<div class="percent" id="percent"></div>
+
+
+</div>
+
+
+
+<script>
+
+
+// CHANGE THIS NUMBER TO UPDATE YOUR PROGRESS
+
+const progress = 43;
+
+
+
+document.getElementById("fill").style.width =
+progress + "%";
+
+
+document.getElementById("percent").textContent =
+progress + "% written";
+
+
+</script>
+
+
+</body>
+
+</html>
